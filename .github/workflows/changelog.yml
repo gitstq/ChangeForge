@@ -1,0 +1,31 @@
+name: Generate Changelog
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: write
+
+jobs:
+  changelog:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install ChangeForge
+        run: pip install .
+
+      - name: Generate Changelog
+        run: |
+          changeforge git-extract --since $(git describe --tags --abbrev=0 2>/dev/null || echo HEAD~10) || true
+          changeforge list || true

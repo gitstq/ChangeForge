@@ -1,0 +1,43 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "changeforge"
+version = "1.0.0"
+description = "🔥 ChangeForge - Intelligent Changelog Automation Engine. Zero dependencies, multi-format output, git integration."
+readme = "README.md"
+license = {text = "MIT"}
+requires-python = ">=3.9"
+authors = [
+    {name = "gitstq"},
+]
+keywords = ["changelog", "release-notes", "semantic-version", "git", "cli", "automation"]
+classifiers = [
+    "Development Status :: 5 - Production/Stable",
+    "Environment :: Console",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Software Development :: Documentation",
+    "Topic :: Software Development :: Version Control",
+    "Typing :: Typed",
+]
+
+[project.scripts]
+changeforge = "changeforge.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/gitstq/ChangeForge"
+Repository = "https://github.com/gitstq/ChangeForge"
+Issues = "https://github.com/gitstq/ChangeForge/issues"
+Changelog = "https://github.com/gitstq/ChangeForge/blob/main/CHANGELOG.md"
+
+[tool.setuptools.packages.find]
+where = ["src"]
